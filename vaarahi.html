@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaarahi | Premium Cafe</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === Premium Aesthetic Variables === */
+        :root {
+            --bg-color: #EBE6E0; /* Rich Oatmeal/Linen */
+            --text-main: #1A1A18; /* Soft Off-Black */
+            --text-muted: #736F68;
+            --accent: #9A8C78;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --spacing-section: 12rem;
+            --transition-slow: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* === Global Reset & Typography === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-weight: 300;
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4vw;
+        }
+
+        /* === Ultra-Minimal Navigation === */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 2.5rem 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(235, 230, 224, 1) 0%, rgba(235, 230, 224, 0) 100%);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background-color: var(--text-main);
+            transition: var(--transition-slow);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* === Cinematic Hero Section === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 10vh;
+        }
+
+        .hero-text-wrapper {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 9rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2vw, 2rem);
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .hero-image-container {
+            width: 100%;
+            height: 65vh;
+            overflow: hidden;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: var(--transition-slow);
+        }
+
+        /* === Editorial Layout Sections === */
+        section {
+            padding: var(--spacing-section) 0;
+        }
+
+        /* === Story Section (Asymmetrical) === */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 4fr 5fr;
+            gap: 8vw;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: clamp(3rem, 5vw, 5rem);
+            margin-bottom: 2rem;
+        }
+
+        .story-text p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+
+        .editorial-link {
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 4px;
+            transition: var(--transition-slow);
+        }
+
+        .editorial-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            letter-spacing: 0.15em;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* === Menu Section (Clean List) === */
+        .menu-section {
+            background-color: #E2DDD5; /* Slightly darker tone for contrast */
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .menu-header h2 { font-size: clamp(3rem, 5vw, 5rem); }
+        .menu-header p { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1rem; }
+
+        .menu-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4vw;
+            margin-bottom: 6rem;
+            align-items: center;
+        }
+
+        .menu-item:nth-child(even) { direction: rtl; }
+        .menu-item:nth-child(even) > * { direction: ltr; }
+
+        .menu-item-img {
+            height: 60vh;
+            overflow: hidden;
+        }
+
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: var(--transition-slow);
+        }
+
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        .menu-item-text { padding: 0 4vw; }
+        .menu-item-text h3 { font-size: 3rem; margin-bottom: 1rem; }
+        .menu-item-text p { color: var(--text-muted); margin-bottom: 2rem; max-width: 350px; }
+
+        /* === Footer === */
+        footer {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(26, 26, 24, 0.1);
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* === Smooth Reveal Animations === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === Responsive === */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .story-grid, .menu-item { grid-template-columns: 1fr; gap: 3rem; }
+            .menu-item:nth-child(even) { direction: ltr; }
+            .story-img, .menu-item-img { height: 50vh; }
+            .footer-info { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">Vaarahi</div>
+        <div class="nav-links">
+            <a href="#story">Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Visit</a>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-text-wrapper reveal">
+            <h1>Vaarahi Cafe</h1>
+            <p>Serving the best dishes since 2023</p>
+        </div>
+        <div class="hero-image-container reveal">
+            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Cafe Interior">
+        </div>
+    </section>
+
+    <section id="story" class="container">
+        <div class="story-grid">
+            <div class="story-text reveal">
+                <h2>An uncompromising approach to flavor.</h2>
+                <p>Curated by Ravi Shasthri, Vaarahi is a sanctuary for the senses. We focus on the purity of ingredients, blending traditional South Indian heritage with modern culinary techniques.</p>
+                <a href="#" class="editorial-link">Discover our philosophy</a>
+            </div>
+            <div class="story-img reveal">
+                <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Culinary Art">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="menu-header reveal">
+                <h2>The Collection</h2>
+                <p>Curated Provisions</p>
+            </div>
+
+            <div class="menu-item reveal">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1610190204755-92db0140212a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="South Indian Tiffins">
+                </div>
+                <div class="menu-item-text">
+                    <h3>South Indian Tiffins</h3>
+                    <p>Rooted in tradition. Crispy textures and deeply spiced chutneys crafted from heirloom recipes.</p>
+                    <a href="#" class="editorial-link">View Details</a>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Chinese Snacks">
+                </div>
+                <div class="menu-item-text">
+                    <h3>Asian Signatures</h3>
+                    <p>Wok-tossed perfection. A delicate balance of heat, umami, and fresh aromatics.</p>
+                    <a href="#" class="editorial-link">View Details</a>
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <div class="menu-item-img">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Beverages">
+                </div>
+                <div class="menu-item-text">
+                    <h3>Liquid Extracts</h3>
+                    <p>Artisanal pours. From slow-dripped traditional filter coffee to cold-pressed botanical infusions.</p>
+                    <a href="#" class="editorial-link">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="container reveal">
+        <div class="footer-logo">Vaarahi</div>
+        
+        <div class="footer-info">
+            <div>
+                <p><strong>Location</strong></p>
+                <p>123 Culinary Avenue<br>Hyderabad, TS</p>
+            </div>
+            <div>
+                <p><strong>Hours</strong></p>
+                <p>Daily<br>07:00 — 22:00</p>
+            </div>
+            <div>
+                <p><strong>Contact</strong></p>
+                <p>+91 98765 43210<br>reserve@vaarahi.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 Vaarahi Cafe &bull; Curated by Ravi Shasthri
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target); // Reveal only once for premium feel
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -100px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+            
+            // Trigger first elements immediately on load
+            setTimeout(() => {
+                document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('active'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
